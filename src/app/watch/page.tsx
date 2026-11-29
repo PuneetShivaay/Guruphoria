@@ -2,10 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Bell, Youtube } from 'lucide-react';
 import { PageHero } from '@/components/common/page-hero';
-import { Section, SectionHeading, StatStrip } from '@/components/common/section';
+import { Section, StatStrip } from '@/components/common/section';
 import { ChannelVideoCard } from '@/components/cards/channel-video-card';
-import { VideoCard } from '@/components/cards/video-card';
-import { archive, liveHours } from '@/content/archive';
+import { liveHours } from '@/content/archive';
 import { programs } from '@/content/programs';
 import { library, site } from '@/content/site';
 import { fetchChannelVideos, type FeedKind } from '@/lib/youtube';
@@ -42,8 +41,9 @@ function isFeedKind(value: unknown): value is FeedKind {
  * shareable, server-rendered and back-button friendly, and only the
  * active tab's feed is fetched.
  *
- * Replaces the old /live page (301 in netlify.toml). Its hand-curated
- * Chapter One archive lives on as the "Featured" row of the Live tab.
+ * Replaces the old /live page (301 in netlify.toml). No hand-curated
+ * "Featured" row: the Live feed already includes the 2021 classes, and
+ * pinning them above it buried the newest streams.
  *
  * No Latest/Popular/Oldest sort: the feeds carry only the newest 15
  * uploads, so any sort would silently describe a partial list.
@@ -95,32 +95,12 @@ export default async function WatchPage({
           ))}
         </nav>
 
-        {/* ---------------- featured (live tab only) ---------------- */}
-        {active.kind === 'live' && (
-          <div className="mt-12">
-            <SectionHeading
-              label="Featured"
-              title="Chapter One — 2020 to 2021."
-              intro="Hand-picked from the Lucknow classroom years, openly dated. Older, but the fundamentals have not changed."
-            />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {archive.map((video) => (
-                <VideoCard key={video.title} video={video} />
-              ))}
-            </div>
-            <h3 className="mt-16 font-headline text-xl font-bold tracking-tight text-brand-700">
-              Latest streams
-            </h3>
-          </div>
-        )}
-
         {/* ---------------- feed ---------------- */}
         {videos.length > 0 ? (
           <>
             <div
               className={cn(
-                active.kind === 'live' ? 'mt-6' : 'mt-10',
-                'grid gap-5',
+                'mt-10 grid gap-5',
                 isShorts
                   ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
                   : 'sm:grid-cols-2 lg:grid-cols-3',

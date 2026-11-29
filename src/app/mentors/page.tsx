@@ -13,8 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function MentorsPage() {
-  const faculty = mentors.filter((mentor) => !mentor.placeholder);
-
   return (
     <>
       <PageHero
@@ -31,7 +29,7 @@ export default function MentorsPage() {
       {/* ---------------- faculty ---------------- */}
       <Section tone="surface">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {faculty.map((mentor) => (
+          {mentors.map((mentor) => (
             <article key={mentor.slug} className="card-hairline flex min-w-0 flex-col p-6 sm:p-7">
               <div className="flex min-w-0 items-center gap-4">
                 {mentor.photo ? (

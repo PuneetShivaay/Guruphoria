@@ -36,10 +36,8 @@ export default async function ProgramDetailPage({ params }: Params) {
   const program = programs.find((candidate) => candidate.slug === slug);
   if (!program) notFound();
 
-  const taughtBy = mentors.filter(
-    (mentor) =>
-      !mentor.placeholder &&
-      mentor.subjects.some((subject) => subject.programSlug === program.slug),
+  const taughtBy = mentors.filter((mentor) =>
+    mentor.subjects.some((subject) => subject.programSlug === program.slug),
   );
   const others = programs.filter((other) => other.slug !== program.slug).slice(0, 2);
 

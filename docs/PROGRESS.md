@@ -486,6 +486,65 @@ version violated two things this project now enforces:
 
 ---
 
+## Phase 12 — `/watch`: Videos | Shorts | Live from the real channel ✅
+
+The channel has ~15 Shorts and regular new uploads, but the site only
+showed six hand-curated 2021 classes on `/live` — none with real
+thumbnails or direct links. Replaced with a single `/watch` page whose
+tabs mirror the channel's own.
+
+**Implementation**
+
+- `src/lib/youtube.ts` — reads YouTube's public Atom feeds server-side, no
+  API key, revalidated daily (same pattern and honesty rule as
+  `medium.ts`). Each tab has its own auto-generated playlist, addressed by
+  swapping the channel ID's `UC` prefix: `UULF` (videos), `UUSH` (Shorts),
+  `UULV` (live). **These prefixes are undocumented** — if YouTube drops
+  them the feed 404s and the tab shows an honest empty state. The supported
+  fallback is the YouTube Data API v3 (needs a key)
+- Channel ID lives in `site.youtubeChannelId`. Taken from the channel
+  page's canonical link — the first `channelId` in the page HTML belongs to
+  a *featured* channel (Guruphoria Junior), not ours
+- `src/app/watch/page.tsx` — tabs are plain links (`?tab=shorts`), not
+  client state: shareable, server-rendered, back-button friendly, and only
+  the active feed is fetched. Live tab leads with the Chapter One archive
+  as a "Featured" row
+- **No Latest/Popular/Oldest sort.** Feeds carry only the newest 15
+  entries, so any sort would silently describe a partial list
+- `src/components/cards/channel-video-card.tsx` — 16:9 for videos/live,
+  9:16 for Shorts. Links out rather than embedding players. For Shorts,
+  `hqdefault.jpg` is 4:3 with the vertical frame centred, so an
+  `object-cover` 9:16 crop recovers it exactly
+- `/live` → `/watch?tab=live` 301 in `netlify.toml`. Header "Live" became
+  "Watch"; footer, hero, Moments and sitemap updated
+- `archive.ts` — all six `videoId`s filled in, matched by exact title
+  against the channel's 16 playlist feeds. Archive cards now show real
+  thumbnails and link to the video, not the channel
+- Homepage hero card now shows the newest upload from the videos feed.
+  Previously it labelled a 2021 class "Latest". If the feed is down it
+  falls back to that class, badged "From the archive" with its year
+- Removed `library.shorts: 5` from `site.ts` — wrong (the channel has 15+)
+  and unused
+- Added Instagram (`site.social.instagram`) after YouTube in the footer,
+  contact page and JSON-LD `sameAs`
+
+**Verified**
+
+- Live fetches blocked locally by the same TLS interception proxy as
+  Phase 11. Parser verified against all three real feeds fetched via
+  `curl` (15 entries each; IDs, titles with decoded entities, dates)
+- `tsc --noEmit`, `npm run lint`, `npm run build` all clean
+- Not yet seen with live data in a browser — check on the Netlify deploy
+  preview
+
+**Known gaps**
+
+- The "Notify me" email form (moved unchanged from `/live`) has no
+  handler — needs a service decision (Netlify Forms, Mailchimp, …)
+- The `/live` redirect only exists on Netlify; `next dev` returns 404
+
+---
+
 ## Open decisions
 
 | # | Question | Recommendation | Status |

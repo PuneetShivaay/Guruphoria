@@ -2,7 +2,7 @@
  * Moments — photographs from the Gomti Nagar institute, 2020–2021.
  *
  * This is the *photographic* record of Chapter One. The *video* record lives
- * in `archive.ts` and is surfaced on `/live`. Keep the two separate: one is
+ * in `archive.ts` and is surfaced on `/watch?tab=live`. Keep the two separate: one is
  * the teaching, the other is the room it happened in.
  *
  * HONESTY RULES (inherited from `archive.ts`):

@@ -135,6 +135,7 @@ export default function RootLayout({
               },
               sameAs: [
                 site.social.youtube,
+                site.social.instagram,
                 site.social.github,
                 site.social.medium,
                 site.social.linkedin,

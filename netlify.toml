@@ -70,3 +70,10 @@
   to = "/"
   status = 301
   force = true
+
+# /live became the Live tab of /watch (Videos | Shorts | Live) — Phase 12
+[[redirects]]
+  from = "/live"
+  to = "/watch?tab=live"
+  status = 301
+  force = true

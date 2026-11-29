@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: Array<{ path: string; priority: number }> = [
     { path: '', priority: 1 },
     { path: '/programs', priority: 0.9 },
-    { path: '/live', priority: 0.9 },
+    { path: '/watch', priority: 0.9 },
     { path: '/mentors', priority: 0.8 },
     { path: '/blog', priority: 0.6 },
     { path: '/story', priority: 0.8 },

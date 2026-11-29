@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Play, Youtube } from 'lucide-react';
 import { StatStrip } from '@/components/common/section';
 import { latest } from '@/content/archive';
 import { site, stats } from '@/content/site';
+import { fetchChannelVideos } from '@/lib/youtube';
 
 /**
  * Hero — light editorial.
@@ -13,8 +15,34 @@ import { site, stats } from '@/content/site';
  *
  * The right column shows the latest class rather than an abstract graphic,
  * because "watch a video" is the primary conversion on a free platform.
+ *
+ * "Latest" must be true: the card reads the newest upload from the YouTube
+ * feed. If the feed is unreachable it falls back to the featured archive
+ * class, labelled and dated as archive — never passed off as new.
  */
-export function Hero() {
+export async function Hero() {
+  const [newest] = await fetchChannelVideos('videos', 1);
+
+  const card = newest
+    ? {
+        videoId: newest.id,
+        title: newest.title,
+        href: newest.url,
+        external: true,
+        badge: 'Latest',
+        kicker: `New video · ${newest.publishedAt}`,
+        duration: '',
+      }
+    : {
+        videoId: latest.videoId,
+        title: latest.title,
+        href: '/watch?tab=live',
+        external: false,
+        badge: 'From the archive',
+        kicker: `${latest.programLabel} · ${latest.year}`,
+        duration: latest.duration,
+      };
+
   return (
     <section className="relative overflow-hidden bg-background">
       <div className="pointer-events-none absolute inset-0 bg-brand-wash" aria-hidden />
@@ -48,7 +76,7 @@ export function Hero() {
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
-                href="/live"
+                href="/watch"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-700 px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-cta transition hover:bg-brand-500"
               >
                 <Play className="h-4 w-4 fill-current" />
@@ -68,32 +96,45 @@ export function Hero() {
 
           {/* ------------- latest class ------------- */}
           <div className="relative animate-reveal [animation-delay:120ms]">
-            <Link
-              href="/live"
+            <a
+              href={card.href}
+              {...(card.external && { target: '_blank', rel: 'noopener noreferrer' })}
               className="block overflow-hidden rounded-2xl border border-border bg-card shadow-lifted transition hover:border-brand-500/50"
             >
               <div className="relative flex aspect-video items-end bg-gradient-to-br from-brand-100 to-brand-200 p-4">
-                <span className="absolute left-4 top-4 rounded bg-live px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-live-foreground">
-                  Latest
+                {card.videoId && (
+                  <Image
+                    src={`https://i.ytimg.com/vi/${card.videoId}/hqdefault.jpg`}
+                    alt=""
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                  />
+                )}
+                <span className="absolute left-4 top-4 z-10 rounded bg-live px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-live-foreground">
+                  {card.badge}
                 </span>
-                <span className="absolute inset-0 grid place-items-center">
+                <span className="absolute inset-0 z-10 grid place-items-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-white/90 shadow-elevated">
                     <Play className="h-5 w-5 fill-brand-700 text-brand-700" />
                   </span>
                 </span>
-                <span className="relative rounded bg-brand-900/85 px-2 py-1 text-[10px] font-semibold text-white">
-                  {latest.duration}
-                </span>
+                {card.duration && (
+                  <span className="relative z-10 rounded bg-brand-900/85 px-2 py-1 text-[10px] font-semibold text-white">
+                    {card.duration}
+                  </span>
+                )}
               </div>
               <div className="p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-500">
-                  {latest.programLabel} · {latest.isLive ? 'Live Class' : 'Lesson'}
+                  {card.kicker}
                 </p>
                 <h2 className="mt-2 font-semibold leading-snug text-brand-700">
-                  {latest.title}
+                  {card.title}
                 </h2>
               </div>
-            </Link>
+            </a>
 
             {/* third-party proof, above the fold */}
             <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-border bg-card px-5 py-3 shadow-elevated sm:block">

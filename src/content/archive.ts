@@ -7,9 +7,10 @@
  *    showing it reads confident. The fundamentals have not changed.
  *  - Nothing is invented to make the catalogue look fuller.
  *
- * TODO(puneet): add the real `videoId` for each entry so cards can link
- * straight to the video and use the real YouTube thumbnail. Until then the
- * cards link to the channel and render a typographic placeholder.
+ * `videoId` drives both the direct link and the real YouTube thumbnail. IDs
+ * were matched by exact title against the channel's playlist feeds. If an
+ * entry is ever left blank, its card falls back to the channel link and a
+ * typographic placeholder.
  */
 
 import type { Language } from './programs';
@@ -36,7 +37,7 @@ export interface ArchiveVideo {
  */
 export const archive: ArchiveVideo[] = [
   {
-    videoId: '',
+    videoId: 'rHhriQIwH1c',
     title: 'Data Handling in Pandas Series · Lecture 5 · Information Practice',
     program: 'data-and-python',
     programLabel: 'Data & Python',
@@ -46,7 +47,7 @@ export const archive: ArchiveVideo[] = [
     isLive: true,
   },
   {
-    videoId: '',
+    videoId: 'pw8UJyQhX24',
     title: 'English Class Basic · Lecture 1 · English Grammar',
     program: 'communication-and-personality',
     programLabel: 'Communication & Personality',
@@ -56,7 +57,7 @@ export const archive: ArchiveVideo[] = [
     isLive: true,
   },
   {
-    videoId: '',
+    videoId: 'a_t6htdEidY',
     title: 'Data Handling Using Pandas · Lecture 4 · Information Practice',
     program: 'data-and-python',
     programLabel: 'Data & Python',
@@ -66,7 +67,7 @@ export const archive: ArchiveVideo[] = [
     isLive: true,
   },
   {
-    videoId: '',
+    videoId: '0umvAXt8Vxo',
     title: 'Parts of Speech · Part 1 · Lecture 3 · English Grammar',
     program: 'communication-and-personality',
     programLabel: 'Communication & Personality',
@@ -76,7 +77,7 @@ export const archive: ArchiveVideo[] = [
     isLive: true,
   },
   {
-    videoId: '',
+    videoId: 'VrW_XzXVvzI',
     title: 'English Series · Lecture 2 · English Grammar',
     program: 'communication-and-personality',
     programLabel: 'Communication & Personality',
@@ -86,7 +87,7 @@ export const archive: ArchiveVideo[] = [
     isLive: true,
   },
   {
-    videoId: '',
+    videoId: 'QacUJyf9H14',
     title: 'Pandas Basic · Lecture 3 Revision · Data Structure',
     program: 'data-and-python',
     programLabel: 'Data & Python',
@@ -98,8 +99,8 @@ export const archive: ArchiveVideo[] = [
 ];
 
 /**
- * The most recent thing we published. Surfaced in the homepage hero and at
- * the top of /live, so the site always has something current on it.
+ * The lead archive class. The homepage hero falls back to it, labelled as
+ * archive, when the YouTube feed is unreachable — so the hero is never empty.
  */
 export const latest: ArchiveVideo = archive[0];
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Github, Linkedin, Mail, MapPin, Newspaper, Youtube } from 'lucide-react';
+import { Github, Instagram, Linkedin, Mail, MapPin, Newspaper, Youtube } from 'lucide-react';
 import { PageHero } from '@/components/common/page-hero';
 import { Section, SectionHeading } from '@/components/common/section';
 import { site } from '@/content/site';
@@ -28,6 +28,7 @@ const reasons = [
 
 const channels = [
   { label: 'YouTube', value: '@guruphoria', href: site.social.youtube, Icon: Youtube },
+  { label: 'Instagram', value: '@guruphoria', href: site.social.instagram, Icon: Instagram },
   { label: 'GitHub', value: 'PuneetShivaay', href: site.social.github, Icon: Github },
   { label: 'LinkedIn', value: 'Guruphoria', href: site.social.linkedin, Icon: Linkedin },
   { label: 'Medium', value: 'puneetshivaay', href: site.social.medium, Icon: Newspaper },

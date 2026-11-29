@@ -507,8 +507,10 @@ tabs mirror the channel's own.
   a *featured* channel (Guruphoria Junior), not ours
 - `src/app/watch/page.tsx` — tabs are plain links (`?tab=shorts`), not
   client state: shareable, server-rendered, back-button friendly, and only
-  the active feed is fetched. Live tab leads with the Chapter One archive
-  as a "Featured" row
+  the active feed is fetched. No hand-curated "Featured" row on the Live
+  tab: the feed already holds 13 of the 2021 streams (2 of the 6 curated
+  ones among them), and pinning six 2021 classes above it buried the two
+  2026 streams. `VideoCard`, now unused, was deleted
 - **No Latest/Popular/Oldest sort.** Feeds carry only the newest 15
   entries, so any sort would silently describe a partial list
 - `src/components/cards/channel-video-card.tsx` — 16:9 for videos/live,
@@ -518,8 +520,8 @@ tabs mirror the channel's own.
 - `/live` → `/watch?tab=live` 301 in `netlify.toml`. Header "Live" became
   "Watch"; footer, hero, Moments and sitemap updated
 - `archive.ts` — all six `videoId`s filled in, matched by exact title
-  against the channel's 16 playlist feeds. Archive cards now show real
-  thumbnails and link to the video, not the channel
+  against the channel's 16 playlist feeds, so the hero fallback shows a
+  real thumbnail
 - Homepage hero card now shows the newest upload from the videos feed.
   Previously it labelled a 2021 class "Latest". If the feed is down it
   falls back to that class, badged "From the archive" with its year
@@ -527,6 +529,10 @@ tabs mirror the channel's own.
   and unused
 - Added Instagram (`site.social.instagram`) after YouTube in the footer,
   contact page and JSON-LD `sameAs`
+- Removed the "Joining soon / Teach with us" placeholder card from the
+  homepage Mentors section, along with the `placeholder` mentor field and
+  the filters that existed only to hide it. Recruiting stays on `/mentors`
+  and `/contact`
 
 **Verified**
 

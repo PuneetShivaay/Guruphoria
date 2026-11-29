@@ -57,8 +57,6 @@ export interface Mentor {
    * label these, so nobody clicks through expecting sessions that do not exist.
    */
   upcoming?: boolean;
-  /** Marks an empty "we are hiring" slot. */
-  placeholder?: boolean;
 }
 
 export const mentors: Mentor[] = [
@@ -141,16 +139,6 @@ export const mentors: Mentor[] = [
     subjects: [{ label: 'Marketing' }],
     expertise: ['Digital Marketing', 'Brand Strategy', 'Market Research'],
     linkedin: 'https://www.linkedin.com/in/ghanist-baghel',
-  },
-  {
-    slug: 'joining-soon',
-    name: 'Joining soon',
-    role: 'We are growing the faculty',
-    photo: '',
-    bio: 'Interested in teaching with us? Get in touch.',
-    languages: [],
-    subjects: [],
-    placeholder: true,
   },
 ];
 

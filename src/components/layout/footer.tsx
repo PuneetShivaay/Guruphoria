@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Github, Linkedin, Mail, MapPin, Newspaper, Youtube } from 'lucide-react';
+import { Github, Instagram, Linkedin, Mail, MapPin, Newspaper, Youtube } from 'lucide-react';
 import { site } from '@/content/site';
 
 /**
@@ -29,7 +29,7 @@ const columns = [
       { label: 'Mentors', href: '/mentors' },
       { label: 'Our Story', href: '/story' },
       { label: 'Moments', href: '/moments' },
-      { label: 'Archive', href: '/live' },
+      { label: 'Watch', href: '/watch' },
       { label: 'Blog', href: '/blog' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -38,6 +38,7 @@ const columns = [
 
 const socials = [
   { label: 'YouTube', href: site.social.youtube, Icon: Youtube },
+  { label: 'Instagram', href: site.social.instagram, Icon: Instagram },
   { label: 'GitHub', href: site.social.github, Icon: Github },
   { label: 'LinkedIn', href: site.social.linkedin, Icon: Linkedin },
   { label: 'Medium', href: site.social.medium, Icon: Newspaper },

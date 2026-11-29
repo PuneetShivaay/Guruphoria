@@ -31,8 +31,12 @@ export const site = {
     country: 'IN',
   },
 
+  /** Canonical ID behind youtube.com/@guruphoria — drives the /watch feeds. */
+  youtubeChannelId: 'UCHjxUNAPj2Ipz49G53UbN5w',
+
   social: {
     youtube: 'https://www.youtube.com/@guruphoria',
+    instagram: 'https://www.instagram.com/guruphoria',
     github: 'https://github.com/PuneetShivaay',
     linkedin: 'https://in.linkedin.com/company/guruphoria',
     medium: 'https://puneetshivaay.medium.com/',
@@ -57,6 +61,5 @@ export const stats = [
 export const library = {
   videos: 63,
   liveClasses: 21,
-  shorts: 5,
   playlists: 15,
 } as const;

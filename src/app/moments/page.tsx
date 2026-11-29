@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 /**
  * Moments — the photographic record of Chapter One.
  *
- * Deliberately separate from `/live`, which holds the *video* archive. This
+ * Deliberately separate from `/watch`, which holds the *video* archive. This
  * page is about the room and the people in it, not the teaching.
  *
  * Photographs are grouped by occasion rather than shown as one long contact
@@ -115,7 +115,7 @@ export default function MomentsPage() {
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
           <Link
-            href="/live"
+            href="/watch?tab=live"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-900 transition hover:bg-white/90"
           >
             Watch the archive

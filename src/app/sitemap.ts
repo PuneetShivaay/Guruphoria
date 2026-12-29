@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1 },
     { path: '/programs', priority: 0.9 },
     { path: '/watch', priority: 0.9 },
+    { path: '/labs', priority: 0.8 },
     { path: '/mentors', priority: 0.8 },
     { path: '/blog', priority: 0.6 },
     { path: '/story', priority: 0.8 },

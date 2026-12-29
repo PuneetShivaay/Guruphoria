@@ -12,7 +12,7 @@ The project follows a modular and scalable directory structure optimized for Nex
 
 ### `src/app/`
 Routes (App Router) — one folder per route: `contact/`, `live/`, `mentors/`,
-`moments/`, `programs/` (with `[slug]/`), `story/`. Plus `layout.tsx`
+`labs/`, `moments/`, `programs/` (with `[slug]/`), `story/`, `watch/`. Plus `layout.tsx`
 (root shell), `page.tsx` (homepage), `error.tsx` / `global-error.tsx` (error
 boundaries), `sitemap.ts`, `robots.ts`.
 
@@ -28,7 +28,7 @@ Reusable UI components.
 ### `src/content/`
 Typed, editorial content — the single source of truth for copy and data.
 `site.ts`, `programs.ts`, `mentors.ts`, `testimonials.ts`, `story.ts`,
-`archive.ts`, `moments.ts`.
+`archive.ts`, `moments.ts`, `labs.ts`.
 
 ### `src/lib/`
 Framework-agnostic helpers.

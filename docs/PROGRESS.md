@@ -551,6 +551,48 @@ tabs mirror the channel's own.
 
 ---
 
+## Phase 13 — GuruphoriaLabs: awareness on Guruphoria, practice on Labs ✅
+
+GuruphoriaLabs (guruphorialabs.netlify.app) is a separate app of interactive
+labs. Guruphoria's job is to explain it and send people there — not to embed
+or re-host it.
+
+**Implementation**
+
+- `content/labs.ts` — lab catalogue (`status: 'live' | 'soon'`) and the
+  Predict / Watch / Experiment steps. Mirrors the Labs site; keep in sync
+  there. Only JavaScript is live, so React and AI cards are not links
+- `content/site.ts` — `labs` and `labsUrl(placement, path)`, which tags every
+  outbound link with `utm_source=guruphoria&utm_medium=<placement>`
+  (`labs-page`, `labs-page-card`, `labs-page-cta`, `home`, `program-page`)
+- `/labs` — explainer page: hero with looping preview, how it works, lab
+  cards, closing CTA. Coming-soon cards link to the Labs home. Added to the
+  header (with a "New" badge), footer and sitemap
+- Homepage `Labs` section between Programs and Mentors
+- `components/sections/labs/labs-preview.tsx` — muted looping
+  `public/video/labsintro.mp4` (2.8 MB), poster `labsintro-poster.png`,
+  paused for `prefers-reduced-motion`. `PageHero` gained an optional `aside`
+- `ProgramModule.lab` + "Practice in JavaScript Lab" chip on the
+  `/programs/web-development` "Intro to JavaScript" module. The chip renders
+  only while that lab is `live`, so tagging React now is safe
+- `/labs/opengraph-image.tsx` (+ `twitter-image.tsx`) — share card built from
+  the poster frame
+
+**Verified**
+
+- `tsc --noEmit`, `npm run lint`, `npm run build` clean
+- Not yet seen on a phone — autoplay and layout to be checked on the deploy
+
+**Known gaps**
+
+- Whether Labs has analytics to read the UTM tags is unconfirmed
+- The "Intro to JavaScript" → JavaScript Lab mapping is an editorial
+  judgement: the lab covers call stack, event loop and promises
+- Layout metadata points at `/og-image.jpg`, which is not in `public/` —
+  pages other than `/labs` have no share image
+
+---
+
 ## Open decisions
 
 | # | Question | Recommendation | Status |

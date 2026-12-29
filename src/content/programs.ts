@@ -8,6 +8,8 @@
  * catalogue is still thin. Never present 6 videos as a mature program.
  */
 
+import type { LabId } from './labs';
+
 export type Language = 'English' | 'Hinglish';
 export type ProgramStatus = 'established' | 'growing';
 
@@ -29,6 +31,11 @@ export interface ProgramModule {
   /** Source playlist on YouTube, for traceability. */
   source?: string;
   lessons?: number;
+  /**
+   * A GuruphoriaLabs lab that lets learners practise this module. The program
+   * page only shows the link while that lab is live (see `content/labs.ts`).
+   */
+  lab?: LabId;
 }
 
 export interface Program {
@@ -60,8 +67,8 @@ export const programs: Program[] = [
     audience: ['student', 'professional'],
     modules: [
       { title: 'Website Development Using WordPress (Zero to Hero)', source: 'WordPress', lessons: 24 },
-      { title: 'Intro to JavaScript', source: 'JavaScript Course', lessons: 3 },
-      { title: 'React Foundations', source: 'React', lessons: 2 },
+      { title: 'Intro to JavaScript', source: 'JavaScript Course', lessons: 3, lab: 'javascript' },
+      { title: 'React Foundations', source: 'React', lessons: 2, lab: 'react' },
       { title: 'Web Development Tricks', source: 'Web Development Tricks', lessons: 3 },
     ],
   },

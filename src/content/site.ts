@@ -49,6 +49,21 @@ export const site = {
   ],
 } as const;
 
+/** GuruphoriaLabs — the interactive companion app, hosted separately. */
+export const labs = {
+  name: 'GuruphoriaLabs',
+  url: 'https://guruphorialabs.netlify.app',
+} as const;
+
+/**
+ * Link into Labs, tagged so Labs analytics can attribute the visit.
+ * `placement` says where on Guruphoria the click came from (e.g. 'nav').
+ * `path` deep-links to a specific lab, e.g. '/labs/promise-vs-timer'.
+ */
+export function labsUrl(placement: string, path = ''): string {
+  return `${labs.url}${path}?utm_source=guruphoria&utm_medium=${placement}`;
+}
+
 /** Hero stat strip. Honest numbers only. */
 export const stats = [
   { value: '2020', label: 'Founded in Lucknow' },

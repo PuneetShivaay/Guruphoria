@@ -19,12 +19,21 @@ import { site } from '@/content/site';
 
 const navLinks = [
   { name: 'Programs', href: '/programs' },
-  { name: 'Mentors', href: '/mentors' },
   { name: 'Watch', href: '/watch' },
+  { name: 'Labs', href: '/labs', badge: 'New' },
+  { name: 'Mentors', href: '/mentors' },
   { name: 'Blog', href: '/blog' },
   { name: 'Story', href: '/story' },
   { name: 'Contact', href: '/contact' },
 ];
+
+function NavBadge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="ml-1.5 rounded-full bg-brand-100 px-1.5 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-wide text-brand-700">
+      {children}
+    </span>
+  );
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -91,6 +100,7 @@ export function Header() {
                 )}
               >
                 {link.name}
+                {link.badge && <NavBadge>{link.badge}</NavBadge>}
                 <span
                   className={cn(
                     'absolute -bottom-1.5 left-0 h-px bg-brand-500 transition-all duration-300',
@@ -139,6 +149,7 @@ export function Header() {
                 className="border-b border-brand-700/8 py-3.5 text-base font-medium text-foreground/75 transition hover:text-brand-700"
               >
                 {link.name}
+                {link.badge && <NavBadge>{link.badge}</NavBadge>}
               </Link>
             ))}
             <Link

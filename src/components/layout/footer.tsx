@@ -1,7 +1,15 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Github, Instagram, Linkedin, Mail, MapPin, Newspaper, Youtube } from 'lucide-react';
-import { site } from '@/content/site';
+import Link from "next/link";
+import Image from "next/image";
+import {
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Newspaper,
+  Youtube,
+} from "lucide-react";
+import { site } from "@/content/site";
 
 /**
  * Footer — a light, quiet surface that closes the page.
@@ -15,33 +23,37 @@ import { site } from '@/content/site';
 
 const columns = [
   {
-    title: 'Programs',
+    title: "Programs",
     links: [
-      { label: 'Web Development', href: '/programs/web-development' },
-      { label: 'Data & Python', href: '/programs/data-and-python' },
-      { label: 'Communication & Personality', href: '/programs/communication-and-personality' },
-      { label: 'AI & Emerging Tech', href: '/programs/ai-and-emerging-tech' },
+      { label: "Web Development", href: "/programs/web-development" },
+      { label: "Data & Python", href: "/programs/data-and-python" },
+      {
+        label: "Communication & Personality",
+        href: "/programs/communication-and-personality",
+      },
+      { label: "AI & Emerging Tech", href: "/programs/ai-and-emerging-tech" },
     ],
   },
   {
-    title: 'Guruphoria',
+    title: "Guruphoria",
     links: [
-      { label: 'Mentors', href: '/mentors' },
-      { label: 'Our Story', href: '/story' },
-      { label: 'Moments', href: '/moments' },
-      { label: 'Watch', href: '/watch' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Contact', href: '/contact' },
+      { label: "Labs", href: "/labs" },
+      { label: "Mentors", href: "/mentors" },
+      { label: "Our Story", href: "/story" },
+      { label: "Moments", href: "/moments" },
+      { label: "Watch", href: "/watch" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
 const socials = [
-  { label: 'YouTube', href: site.social.youtube, Icon: Youtube },
-  { label: 'Instagram', href: site.social.instagram, Icon: Instagram },
-  { label: 'GitHub', href: site.social.github, Icon: Github },
-  { label: 'LinkedIn', href: site.social.linkedin, Icon: Linkedin },
-  { label: 'Medium', href: site.social.medium, Icon: Newspaper },
+  { label: "YouTube", href: site.social.youtube, Icon: Youtube },
+  { label: "Instagram", href: site.social.instagram, Icon: Instagram },
+  { label: "LinkedIn", href: site.social.linkedin, Icon: Linkedin },
+  { label: "Medium", href: site.social.medium, Icon: Newspaper },
+  { label: "GitHub", href: site.social.github, Icon: Github },
 ];
 
 export function Footer() {
@@ -65,8 +77,8 @@ export function Footer() {
             </div>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/65">
-              {site.tagline}. Technology, communication and personality — taught live,
-              free, since {site.foundedYear}.
+              {site.tagline}. Technology, communication and personality — taught
+              live, free, since {site.foundedYear}.
             </p>
 
             <address className="mt-6 space-y-2.5 not-italic">
@@ -75,7 +87,8 @@ export function Footer() {
                 <span>
                   {site.address.street}
                   <br />
-                  {site.address.city}, {site.address.state} {site.address.postalCode}
+                  {site.address.city}, {site.address.state}{" "}
+                  {site.address.postalCode}
                 </span>
               </span>
               <a
@@ -127,11 +140,12 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center gap-3 border-t border-border pt-7 text-center text-[11px] uppercase tracking-[0.14em] text-foreground/50 sm:mt-14 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-6 sm:text-left">
           <span>
-            © {new Date().getFullYear()} {site.name} · {site.address.city}, India
+            © {new Date().getFullYear()} {site.name} · {site.address.city},
+            India
           </span>
 
           <span className="text-foreground/40">
-            Designed &amp; developed by{' '}
+            Designed &amp; developed by{" "}
             <a
               href="https://otical.vercel.app/"
               target="_blank"

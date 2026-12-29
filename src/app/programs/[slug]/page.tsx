@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Play, Youtube } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Youtube } from 'lucide-react';
 import { PageHero } from '@/components/common/page-hero';
 import { Chip, Section, SectionHeading } from '@/components/common/section';
 import { ProgramCard } from '@/components/cards/program-card';
 import { programs } from '@/content/programs';
+import { labCatalogue, type LabId } from '@/content/labs';
 import { initialsOf, mentors } from '@/content/mentors';
-import { site } from '@/content/site';
+import { site, labsUrl } from '@/content/site';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -29,6 +30,24 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: program.blurb,
     },
   };
+}
+
+/** "Practice in Lab" chip — only for labs that are actually live. */
+function PracticeInLab({ labId }: { labId?: LabId }) {
+  const lab = labCatalogue.find((candidate) => candidate.id === labId);
+  if (!lab || lab.status !== 'live') return null;
+
+  return (
+    <Link
+      href={labsUrl('program-page', lab.path)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-1 text-[11px] font-semibold text-brand-700 transition hover:bg-brand-200"
+    >
+      Practice in {lab.title}
+      <ArrowUpRight className="h-3 w-3" />
+    </Link>
+  );
 }
 
 export default async function ProgramDetailPage({ params }: Params) {
@@ -98,11 +117,23 @@ export default async function ProgramDetailPage({ params }: Params) {
                   </span>
                   <span className="flex-1">
                     <span className="block font-medium text-foreground/85">{module.title}</span>
-                    {module.source && (
-                      <span className="mt-1 block text-xs text-foreground/40">
-                        Playlist: {module.source}
-                      </span>
-                    )}
+                    {module.source &&
+                      (module.playlistUrl ? (
+                        <Link
+                          href={module.playlistUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 text-xs text-foreground/40 transition hover:text-brand-700"
+                        >
+                          Playlist: {module.source}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </Link>
+                      ) : (
+                        <span className="mt-1 block text-xs text-foreground/40">
+                          Playlist: {module.source}
+                        </span>
+                      ))}
+                    <PracticeInLab labId={module.lab} />
                   </span>
                   {module.lessons && (
                     <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-foreground/40">

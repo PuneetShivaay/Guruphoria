@@ -137,7 +137,7 @@ export const programs: Program[] = [
     languages: ['English'],
     audience: ['professional', 'student'],
     modules: [
-      { title: 'Build an Autonomous AI Helpdesk (Google ADK + Vertex AI)', source: 'AI Agent Tutorials & Projects', lessons: 6, playlistUrl: playlists.aiAgents },
+      { title: 'AI Agent Tutorials & Projects', source: 'AI Agent Tutorials & Projects', lessons: 6, playlistUrl: playlists.aiAgents },
       { title: 'Cyber Security & Hacking Talks', source: 'Cyber Security', lessons: 1 },
       { title: 'Intro to Flutter', source: 'Flutter', lessons: 1, playlistUrl: playlists.flutter },
       { title: 'More in production', source: '' },

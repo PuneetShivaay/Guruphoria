@@ -117,11 +117,22 @@ export default async function ProgramDetailPage({ params }: Params) {
                   </span>
                   <span className="flex-1">
                     <span className="block font-medium text-foreground/85">{module.title}</span>
-                    {module.source && (
-                      <span className="mt-1 block text-xs text-foreground/40">
-                        Playlist: {module.source}
-                      </span>
-                    )}
+                    {module.source &&
+                      (module.playlistUrl ? (
+                        <Link
+                          href={module.playlistUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 text-xs text-foreground/40 transition hover:text-brand-700"
+                        >
+                          Playlist: {module.source}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </Link>
+                      ) : (
+                        <span className="mt-1 block text-xs text-foreground/40">
+                          Playlist: {module.source}
+                        </span>
+                      ))}
                     <PracticeInLab labId={module.lab} />
                   </span>
                   {module.lessons && (

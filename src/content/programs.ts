@@ -31,6 +31,8 @@ export interface ProgramModule {
   /** Source playlist on YouTube, for traceability. */
   source?: string;
   lessons?: number;
+  /** The playlist itself on YouTube. Leave unset until the link is verified. */
+  playlistUrl?: string;
   /**
    * A GuruphoriaLabs lab that lets learners practise this module. The program
    * page only shows the link while that lab is live (see `content/labs.ts`).
@@ -53,6 +55,21 @@ export interface Program {
   modules: ProgramModule[];
 }
 
+/** Canonical playlist URLs (no `si=` share-tracking parameter). */
+const playlist = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
+
+const playlists = {
+  wordpress: playlist('PLNeTFoyAHT80'),
+  aiAgents: playlist('PLIvVKkPWm42E'),
+  javascript: playlist('PLdQ4nlY2CkwXzTQIgraKSwNSa1i_xm0eO'),
+  react: playlist('PLdQ4nlY2CkwVBPV9nDE8L3mlC5g2vWgqH'),
+  webTricks: playlist('PLdQ4nlY2CkwUeCmubSacZn4gE1jrhEEc5'),
+  pandas: playlist('PLdQ4nlY2CkwUOY_iTZmF_grzwyGs95ZkH'),
+  grammar: playlist('PLdQ4nlY2CkwW-1Ki93ciyVgA-iuqRGRpW'),
+  personality: playlist('PLdQ4nlY2CkwXGUwzFAbjvR-P5j0yygkLj'),
+  flutter: playlist('PLdQ4nlY2CkwUJ_pvVgUMJ0v3EyKA9h6Lt'),
+} as const;
+
 export const programs: Program[] = [
   {
     slug: 'web-development',
@@ -66,10 +83,10 @@ export const programs: Program[] = [
     languages: ['English'],
     audience: ['student', 'professional'],
     modules: [
-      { title: 'Website Development Using WordPress (Zero to Hero)', source: 'WordPress', lessons: 24 },
-      { title: 'Intro to JavaScript', source: 'JavaScript Course', lessons: 3, lab: 'javascript' },
-      { title: 'React Foundations', source: 'React', lessons: 2, lab: 'react' },
-      { title: 'Web Development Tricks', source: 'Web Development Tricks', lessons: 3 },
+      { title: 'Website Development Using WordPress (Zero to Hero)', source: 'WordPress', lessons: 24, playlistUrl: playlists.wordpress },
+      { title: 'Intro to JavaScript', source: 'JavaScript Course', lessons: 3, lab: 'javascript', playlistUrl: playlists.javascript },
+      { title: 'React Foundations', source: 'React', lessons: 2, lab: 'react', playlistUrl: playlists.react },
+      { title: 'Web Development Tricks', source: 'Web Development Tricks', lessons: 3, playlistUrl: playlists.webTricks },
     ],
   },
   {
@@ -84,10 +101,10 @@ export const programs: Program[] = [
     languages: ['English'],
     audience: ['student', 'professional'],
     modules: [
-      { title: 'Series & DataFrames', source: 'Data Handling Using Pandas' },
-      { title: 'Indexing and Selection', source: 'Data Handling Using Pandas' },
-      { title: 'Operations on Series', source: 'Data Handling Using Pandas' },
-      { title: 'Revision & Practice Sessions', source: 'Data Handling Using Pandas' },
+      { title: 'Series & DataFrames', source: 'Data Handling Using Pandas', playlistUrl: playlists.pandas },
+      { title: 'Indexing and Selection', source: 'Data Handling Using Pandas', playlistUrl: playlists.pandas },
+      { title: 'Operations on Series', source: 'Data Handling Using Pandas', playlistUrl: playlists.pandas },
+      { title: 'Revision & Practice Sessions', source: 'Data Handling Using Pandas', playlistUrl: playlists.pandas },
     ],
   },
   {
@@ -102,10 +119,10 @@ export const programs: Program[] = [
     languages: ['Hinglish', 'English'],
     audience: ['student'],
     modules: [
-      { title: 'English Grammar Live Class', source: 'English Grammar Live Class', lessons: 10 },
-      { title: 'Parts of Speech & Sentence Building', source: 'English Grammar Live Class' },
-      { title: 'Students Personality Development', source: 'Students Personality Development', lessons: 15 },
-      { title: 'Interview Confidence & Communication', source: 'Students Personality Development' },
+      { title: 'English Grammar Live Class', source: 'English Grammar Live Class', lessons: 10, playlistUrl: playlists.grammar },
+      { title: 'Parts of Speech & Sentence Building', source: 'English Grammar Live Class', playlistUrl: playlists.grammar },
+      { title: 'Students Personality Development', source: 'Students Personality Development', lessons: 15, playlistUrl: playlists.personality },
+      { title: 'Interview Confidence & Communication', source: 'Students Personality Development', playlistUrl: playlists.personality },
     ],
   },
   {
@@ -115,14 +132,14 @@ export const programs: Program[] = [
     status: 'growing',
     blurb:
       'Agentic AI with Google ADK and Vertex AI, plus working experiments in security and cross-platform apps. New, and actively growing.',
-    lessonCount: 6,
-    countLabel: '6 lessons · adding more',
+    lessonCount: 8,
+    countLabel: '8 lessons · adding more',
     languages: ['English'],
     audience: ['professional', 'student'],
     modules: [
-      { title: 'Build an Autonomous AI Helpdesk (Google ADK + Vertex AI)', source: 'AI Agent Tutorials & Projects', lessons: 2 },
+      { title: 'Build an Autonomous AI Helpdesk (Google ADK + Vertex AI)', source: 'AI Agent Tutorials & Projects', lessons: 6, playlistUrl: playlists.aiAgents },
       { title: 'Cyber Security & Hacking Talks', source: 'Cyber Security', lessons: 1 },
-      { title: 'Intro to Flutter', source: 'Flutter', lessons: 1 },
+      { title: 'Intro to Flutter', source: 'Flutter', lessons: 1, playlistUrl: playlists.flutter },
       { title: 'More in production', source: '' },
     ],
   },

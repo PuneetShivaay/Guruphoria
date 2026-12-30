@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { labsUrl } from '@/content/site';
 import { cn } from '@/lib/utils';
 
 /**
@@ -10,7 +11,14 @@ import { cn } from '@/lib/utils';
  * their system to reduce motion — they still see the poster frame, which is
  * also what shows before the video loads or if autoplay is blocked.
  */
-export function LabsPreview({ className }: { className?: string }) {
+export function LabsPreview({
+  className,
+  placement,
+}: {
+  className?: string;
+  /** Tags the outbound link so Labs analytics can attribute the visit. */
+  placement: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -21,9 +29,13 @@ export function LabsPreview({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div
+    <a
+      href={labsUrl(placement)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open GuruphoriaLabs in a new tab"
       className={cn(
-        'overflow-hidden rounded-2xl border border-border bg-card shadow-cta',
+        'block overflow-hidden rounded-2xl border border-border bg-card shadow-cta',
         className,
       )}
     >
@@ -39,6 +51,6 @@ export function LabsPreview({ className }: { className?: string }) {
         preload="metadata"
         aria-label="Preview of an interactive GuruphoriaLabs lesson"
       />
-    </div>
+    </a>
   );
 }

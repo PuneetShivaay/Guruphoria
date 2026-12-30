@@ -86,19 +86,19 @@ export const mentors: Mentor[] = [
     expertise: ['Pandas', 'Data Handling', 'Programming Fundamentals'],
     linkedin: 'https://www.linkedin.com/in/sharmashekharr',
   },
-  {
-    slug: 'ratnesh-kumar',
-    name: 'Ratnesh Kumar',
-    role: 'Mentor · AI & ML',
-    photo: '/images/mentors/ratnesh.jpg',
-    // TODO(puneet): photo -> /public/mentors/ratnesh-kumar.jpg, plus languages and LinkedIn.
-    bio: 'AI/ML engineer. Joins the AI & Emerging Tech Lab as we build it out; first sessions are in production.',
-    languages: ["English"],
-    subjects: [{ label: 'AI & Machine Learning', programSlug: 'ai-and-emerging-tech' }],
-    expertise: ['Machine Learning', 'Deep Learning', 'MLOps'],
-    upcoming: true,
-    linkedin: 'https://www.linkedin.com/in/kratnesh'
-  },
+  // {
+  //   slug: 'ratnesh-kumar',
+  //   name: 'Ratnesh Kumar',
+  //   role: 'Mentor · AI & ML',
+  //   photo: '/images/mentors/ratnesh.jpg',
+  //   // TODO(puneet): photo -> /public/mentors/ratnesh-kumar.jpg, plus languages and LinkedIn.
+  //   bio: 'AI/ML engineer. Joins the AI & Emerging Tech Lab as we build it out; first sessions are in production.',
+  //   languages: ["English"],
+  //   subjects: [{ label: 'AI & Machine Learning', programSlug: 'ai-and-emerging-tech' }],
+  //   expertise: ['Machine Learning', 'Deep Learning', 'MLOps'],
+  //   upcoming: true,
+  //   linkedin: 'https://www.linkedin.com/in/kratnesh'
+  // },
   {
     slug: 'dheeraj-kumar',
     name: 'Dheeraj Kumar',
@@ -128,18 +128,18 @@ export const mentors: Mentor[] = [
     upcoming: true,
     linkedin: 'https://www.linkedin.com/in/rituchaudharyqa',
   },
-  {
-    slug: 'ghanist-baghel',
-    name: 'Ghanist Baghel',
-    role: 'Mentor · Marketing',
-    photo: '/images/mentors/ghanist.jpg',
-    bio: 'Marketing specialist. Helps students understand market trends and strategies.',
-    languages: ['English'],
-    /* No marketing programme yet — plain text, no link. */
-    subjects: [{ label: 'Marketing' }],
-    expertise: ['Digital Marketing', 'Brand Strategy', 'Market Research'],
-    linkedin: 'https://www.linkedin.com/in/ghanist-baghel',
-  },
+  // {
+  //   slug: 'ghanist-baghel',
+  //   name: 'Ghanist Baghel',
+  //   role: 'Mentor · Marketing',
+  //   photo: '/images/mentors/ghanist.jpg',
+  //   bio: 'Marketing specialist. Helps students understand market trends and strategies.',
+  //   languages: ['English'],
+  //   /* No marketing programme yet — plain text, no link. */
+  //   subjects: [{ label: 'Marketing' }],
+  //   expertise: ['Digital Marketing', 'Brand Strategy', 'Market Research'],
+  //   linkedin: 'https://www.linkedin.com/in/ghanist-baghel',
+  // },
 ];
 
 /** Initials fallback when no photo is set. */

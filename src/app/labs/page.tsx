@@ -39,7 +39,7 @@ export default function LabsPage() {
   return (
     <>
       <PageHero
-        aside={<LabsPreview />}
+        aside={<LabsPreview placement="labs-page-video" />}
         label="Labs"
         title={
           <>

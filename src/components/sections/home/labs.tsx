@@ -68,7 +68,7 @@ export function Labs() {
           </div>
         </div>
 
-        <LabsPreview />
+        <LabsPreview placement="home-video" />
       </div>
     </Section>
   );
